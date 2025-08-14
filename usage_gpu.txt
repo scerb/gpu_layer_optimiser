@@ -1,0 +1,15 @@
+ngl= layers to test
+threads lowest to test:step:highest
+--repeats=how many times to test each step --step=after base run stepping of threads in ladder
+--vram-cap= vram limit will test layers up to this value
+
+python tune_llamafile.py \
+  --binary ./llava-v1.5-7b-q4.llamafile \
+  --ngl 10-20 \
+  --threads 16:2:40 \
+  --prompt "Benchmark hybrid CPU/GPU offload. Summarize advantages in one sentence." \
+  -n 160 --repeats 2 --step 1 --gpu 0
+
+python3 tune_llamafile.py --binary ./llava-v1.5-7b-q4.llamafile --exec-via sh --vram-cap 2.5GiB
+
+
